@@ -1,1 +1,11 @@
-# AdventOfCode2026
+# Advent Of Code 2026
+These are my scripts for the puzzles at https://adventofcode.com/2026 . Same as the previous years, I will be uploading all days that I solve with a short commentary on thought process/description. All the puzzles (so far) have been solved without looking up any hint related to the event and without using AI. Note that my naming process for the input texts is input + the date. So for the first day it was input1.txt, the second day input2.txt... etc.
+
+# Day 1
+The first puzzle was fairly simple, it gave us a list of ids and we had to count the number of occurrences for each id. Part 1 wants us to find the three ids with the most occurrences, and part 2 the three with the least. Assuming that the solution is unique, we simply sort them by number of occurrences.
+
+# Day 2
+This was also a simple but a bit interesting puzzle, we had a strip of repeating characters and instructions on which character to jump to next. I solved part 1 by modular arithmetic, assigning a value to each character and then just subtracting the value of my character from the value of the target and adding the period of the strip if the length is negative. For part 2 we had to follow an optimized version of the instructions to increase the length of the path. These new instructions though, are very easy to parse as we just need the number of target characters of each type and to multiply that by the periodicity (taking into account a loss of 1 step when switching between characters for the target).
+
+# Day 3
+The puzzle in Day 3 involved counting the number of squares in a given pattern. Part 1 was fairly easy as it just involved squares aligned with the grid so from a given position we just need to check right, down and downright for every length. Part 2 was the first part in this Advent that required some thought. I solved it by just checking to the right and up of the chosen position and seeing if a square forms. I also optimized it so that it couldn't check for impossible squares (i.e. squares where some of the vertices are out of bounds). I imagine there are faster ways, such as forgetting the grid and just making a list of the positions of the vertices and comparing to see if squares form but I am ok with my slower solution. 
